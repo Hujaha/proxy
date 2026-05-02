@@ -1,0 +1,29 @@
+# Secrets & runtime data
+config.json
+accounts.json
+accounts.json.tmp
+accounts.txt
+.proxy_key
+cookies/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Node (legacy server.js)
+node_modules/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
