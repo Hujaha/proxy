@@ -364,7 +364,7 @@ async def _refresh_credits_via_cookie(cookie_header: str) -> dict[str, float] | 
     }
     try:
         async with _make_session(timeout, headers) as client:
-            async with client.post(CB_USER_RESOURCE_ENDPOINT, json=_resource_payload_body()) as resp:
+            async with client.post(CB_USER_RESOURCE_ENDPOINT, data=json.dumps(_resource_payload_body()).encode()) as resp:
                 if resp.status != 200:
                     return None
                 return _credit_from_resource_payload(await resp.json())
@@ -385,7 +385,7 @@ async def _refresh_credits_via_apikey(api_key: str) -> dict[str, float] | None:
     }
     try:
         async with _make_session(timeout, headers) as client:
-            async with client.post(CB_USER_RESOURCE_V2_ENDPOINT, json=_resource_payload_body()) as resp:
+            async with client.post(CB_USER_RESOURCE_V2_ENDPOINT, data=json.dumps(_resource_payload_body()).encode()) as resp:
                 if resp.status != 200:
                     return None
                 return _credit_from_resource_payload(await resp.json())
@@ -1092,7 +1092,7 @@ async def _proxy_agentrouter_chat(
 
     try:
         async with ClientSession(timeout=timeout) as client:
-            async with client.post(upstream_url, headers=headers, json=body) as resp:
+            async with client.post(upstream_url, headers=headers, data=json.dumps(body).encode()) as resp:
                 if is_stream:
                     response = web.StreamResponse(
                         status=resp.status,
@@ -1170,7 +1170,7 @@ async def _proxy_codebuddy_chat(
         if connector is not None:
             session_kwargs["connector"] = connector
         async with ClientSession(**session_kwargs) as client:
-            post_kwargs: dict[str, Any] = {"headers": headers, "json": body}
+            post_kwargs: dict[str, Any] = {"headers": headers, "data": json.dumps(body).encode()}
             if proxy_for_post:
                 post_kwargs["proxy"] = proxy_for_post
             async with client.post(upstream_url, **post_kwargs) as resp:
@@ -1319,7 +1319,7 @@ async def _proxy_messages_via_agent(
         if connector is not None:
             session_kwargs["connector"] = connector
         async with ClientSession(**session_kwargs) as client:
-            post_kwargs: dict[str, Any] = {"headers": headers, "json": cb_body}
+            post_kwargs: dict[str, Any] = {"headers": headers, "data": json.dumps(cb_body).encode()}
             if proxy_for_post:
                 post_kwargs["proxy"] = proxy_for_post
             async with client.post(upstream_url, **post_kwargs) as resp:
@@ -1393,7 +1393,7 @@ async def handle_completions(request: web.Request) -> web.StreamResponse:
     info(f"POST /v1/completions [AgentRouter] -> {upstream_url}")
     try:
         async with ClientSession(timeout=timeout) as client:
-            async with client.post(upstream_url, headers=headers, json=body) as resp:
+            async with client.post(upstream_url, headers=headers, data=json.dumps(body).encode()) as resp:
                 if is_stream:
                     response = web.StreamResponse(status=resp.status, headers={"Content-Type": "text/event-stream", "Cache-Control": "no-cache"})
                     await response.prepare(request)
@@ -1424,7 +1424,7 @@ async def handle_embeddings(request: web.Request) -> web.Response:
     info(f"POST /v1/embeddings [AgentRouter] -> {upstream_url}")
     try:
         async with ClientSession(timeout=timeout) as client:
-            async with client.post(upstream_url, headers=headers, json=body) as resp:
+            async with client.post(upstream_url, headers=headers, data=json.dumps(body).encode()) as resp:
                 return web.Response(status=resp.status, body=await resp.read(), content_type="application/json")
     except Exception as exc:
         return web.json_response({"error": {"message": f"upstream error: {exc}"}}, status=502)
