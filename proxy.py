@@ -358,7 +358,6 @@ async def _refresh_credits_via_cookie(cookie_header: str) -> dict[str, float] | 
     headers = {
         **CB_WEB_HEADERS,
         "Cookie": cookie_header,
-        "Content-Type": "application/json",
         "Referer": f"{CB_BASE_URL}/profile/usage",
         "Origin": CB_BASE_URL,
     }
@@ -380,7 +379,6 @@ async def _refresh_credits_via_apikey(api_key: str) -> dict[str, float] | None:
     headers = {
         "Authorization": f"Bearer {api_key}",
         "Accept": "application/json",
-        "Content-Type": "application/json",
         **CB_IDENTITY_HEADERS,
     }
     try:
@@ -915,7 +913,6 @@ class _AnthropicSSEConverter:
 
 def _build_agentrouter_headers(api_key: str, is_stream: bool) -> dict[str, str]:
     return {
-        "Content-Type": "application/json",
         "Accept": "text/event-stream" if is_stream else "application/json",
         "Authorization": f"Bearer {api_key}",
         **AR_IDENTITY_HEADERS,
@@ -957,7 +954,6 @@ def _build_codebuddy_headers(
     return {
         "Host": urlparse(CB_BASE_URL).netloc,
         "Accept": "application/json",
-        "Content-Type": "application/json",
         "X-Requested-With": "XMLHttpRequest",
         "x-stainless-arch": "x64",
         "x-stainless-lang": "js",
