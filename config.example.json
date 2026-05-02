@@ -1,0 +1,26 @@
+{
+  "agentrouter": {
+    "apiKey": "sk-YOUR-AGENTROUTER-KEY",
+    "upstream": "https://agentrouter.org",
+    "timeout": 120000,
+    "fetchUpstreamModels": false,
+    "models": [
+      {"id": "claude-opus-4.6", "owned_by": "anthropic", "upstream_id": "claude-opus-4.6"},
+      {"id": "claude-sonnet-4", "owned_by": "anthropic", "upstream_id": "claude-sonnet-4"},
+      {"id": "claude-3.5-sonnet", "owned_by": "anthropic", "upstream_id": "claude-3.5-sonnet"},
+      {"id": "gpt-4o", "owned_by": "openai", "upstream_id": "gpt-4o"},
+      {"id": "gpt-4o-mini", "owned_by": "openai", "upstream_id": "gpt-4o-mini"}
+    ]
+  },
+  "codebuddy": {
+    "baseUrl": "https://www.codebuddy.ai",
+    "upstream": "https://www.codebuddy.ai/v2/chat/completions",
+    "models": [
+      {"id": "gpt-5.5",        "credit_cost": 3.31, "owned_by": "openai",   "upstream_id": "gpt-5.5"},
+      {"id": "gpt-5.4",        "credit_cost": 1.65, "owned_by": "openai",   "upstream_id": "gpt-5.4"},
+      {"id": "gemini-3.1-pro", "credit_cost": 1.32, "owned_by": "google",   "upstream_id": "gemini-3.1-pro"},
+      {"id": "glm-5.0",        "credit_cost": 0.80, "owned_by": "zhipu",    "upstream_id": "glm-5.0"},
+      {"id": "kimi-k2.5",      "credit_cost": 0.45, "owned_by": "moonshot", "upstream_id": "kimi-k2.5"}
+    ]
+  }
+}
